@@ -1,0 +1,56 @@
+*md-render.txt*  Render markdown in the buffer, show source in insert mode
+
+==============================================================================
+INTRODUCTION                                                    *md-render*
+
+md-render.nvim decorates markdown buffers with treesitter + extmarks: heading
+icons, bullets, checkboxes, quotes, callouts, rules, code blocks, aligned
+tables with borders, mermaid diagrams (via mermaid-ascii, when installed),
+and concealed link/emphasis syntax. Entering insert mode removes all decorations
+(and sets 'conceallevel' to 0) so you edit the raw source. Leaving insert mode
+renders it again.
+
+==============================================================================
+SETUP                                                     *md-render-setup*
+
+>lua
+    require("md-render").setup({})
+<
+Calling setup() is optional; the defaults are applied automatically.
+See the README for all options.
+
+==============================================================================
+COMMANDS                                               *md-render-commands*
+
+:MdRender [action]                                              *:MdRender*
+    Act on the current buffer. [action] is one of:
+      toggle   (default) toggle rendering
+      enable   start rendering
+      disable  stop rendering and restore window options
+      refresh  re-render all attached buffers
+      preview  open the mermaid diagram under the cursor in a float
+               without wrapping (scroll with zl/zh; q closes)
+
+==============================================================================
+LUA API                                                     *md-render-api*
+
+require("md-render").setup({opts})
+require("md-render").attach({buf})
+require("md-render").detach({buf})
+require("md-render").enable({buf})
+require("md-render").disable({buf})
+require("md-render").toggle({buf})
+require("md-render").refresh()
+
+==============================================================================
+HIGHLIGHTS                                           *md-render-highlights*
+
+MdRenderH1..MdRenderH6, MdRenderH1Bg..MdRenderH6Bg, MdRenderCode,
+MdRenderCodeInline, MdRenderCodeLabel, MdRenderBullet, MdRenderUnchecked,
+MdRenderChecked, MdRenderCheckedText, MdRenderQuote, MdRenderHr,
+MdRenderTable, MdRenderTableHead, MdRenderLink, MdRenderMermaid,
+MdRenderMermaidText,
+MdRenderNote, MdRenderTip, MdRenderImportant, MdRenderWarning, MdRenderCaution
+(each with a ...Title variant)
+
+ vim:tw=78:ts=8:ft=help:norl:
