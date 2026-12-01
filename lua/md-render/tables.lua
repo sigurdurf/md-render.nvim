@@ -137,10 +137,12 @@ local function render_aligned(ctx, t)
     end
   end
 
-  -- delimiter row: redraw it entirely
+  -- delimiter row: draw over it (an overlay, unlike inline text, doesn't add to the
+  -- width Neovim wraps the row at) and hide whatever raw text sticks out past it
   local d = t.delim
-  D.conceal(ctx, d.row, d.sc, d.row, #d.line)
-  D.inline(ctx, d.row, d.sc, border(widths, "├", "┼", "┤"), HL)
+  local line = border(widths, "├", "┼", "┤")
+  D.overlay(ctx, d.row, d.sc, line, HL)
+  D.conceal(ctx, d.row, math.min(d.sc + vim.fn.strdisplaywidth(line), #d.line), d.row, #d.line)
 
   if ctx.opts.table_borders then
     D.mark(ctx, t.rows[1].row, 0, {
@@ -463,7 +465,7 @@ function T.render(ctx, node)
   -- Does the aligned layout fit without Neovim wrapping any row? (Neovim wraps on the
   -- raw width, so concealed text counts too.)
   local rendered = vim.fn.strdisplaywidth(border(t.widths, "│", "│", "│"))
-  local fits = D.wrap_width(ctx, t.delim.row) + rendered <= ctx.win_width
+  local fits = #t.indent + rendered <= ctx.win_width and D.wrap_width(ctx, t.delim.row) <= ctx.win_width
   for _, r in ipairs(t.rows) do
     fits = fits and aligned_wrap_width(ctx, r, t.widths) <= ctx.win_width
   end

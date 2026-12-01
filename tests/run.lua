@@ -166,6 +166,22 @@ check("preview shows the diagram", vim.api.nvim_buf_get_lines(0, 0, 1, false)[1]
 check("preview does not wrap", vim.wo[float].wrap == false)
 vim.cmd("close")
 
+-- a table wider than half the window still renders aligned in place
+-- (the delimiter row used to count twice towards the wrap width)
+local half = vim.api.nvim_create_buf(true, false)
+vim.api.nvim_set_current_buf(half)
+local cols = vim.o.columns
+vim.api.nvim_buf_set_lines(half, 0, -1, false, {
+  "intro",
+  "| a | " .. string.rep("b", math.floor(cols * 0.6) - 8) .. " |",
+  "|---|" .. string.rep("-", math.floor(cols * 0.6) - 6) .. "|",
+  "| 1 | 2 |",
+  "outro",
+})
+vim.api.nvim_win_set_cursor(0, { 1, 0 })
+vim.bo[half].filetype = "markdown"
+check("table wider than half the window stays aligned", (wrapped_state(half)) == 0)
+
 if failures > 0 then
   io.write(failures .. " failure(s)\n")
   os.exit(1)
