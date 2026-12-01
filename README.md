@@ -4,6 +4,22 @@ Renders Markdown inside the buffer using treesitter and extmarks. When you enter
 insert mode the decorations disappear and you edit the raw source; leaving
 insert mode renders it again.
 
+![md-render.nvim rendering headings, lists, callouts, a code block and a table](assets/showcase.png)
+
+**Insert mode shows the source**, leaving it renders again:
+
+![Editing in insert mode shows the raw markdown](assets/insert.gif)
+
+**Tables** are aligned to their visible text; tables wider than the window wrap
+their cells, and show their source while the cursor is on them:
+
+![Aligned and wrapped tables](assets/tables.gif)
+
+**Mermaid** diagrams are drawn as text with
+[mermaid-ascii](https://github.com/AlexanderGrooff/mermaid-ascii):
+
+![Mermaid flowchart and sequence diagram](assets/mermaid.gif)
+
 Rendered:
 
 - headings (icon + tinted bar, capped at `max_width` so it stays sane on wide screens), setext headings
@@ -118,6 +134,16 @@ All groups are defined with `default = true`, so you can override them:
 
 ```bash
 nvim --headless -u NONE -l tests/run.lua
+```
+
+## Screenshots
+
+The images in `assets/` are recorded with [VHS](https://github.com/charmbracelet/vhs)
+from the scripts in `assets/demo/` (needs a Nerd Font, and `mermaid-ascii` for the
+mermaid one). From the repo root:
+
+```bash
+for t in showcase insert tables mermaid; do vhs assets/demo/$t.tape; done
 ```
 
 ## License
